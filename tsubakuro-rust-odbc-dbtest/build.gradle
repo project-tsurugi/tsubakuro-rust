@@ -18,7 +18,7 @@ if (hasProperty('mavenLocal')) {
     repositories {
         mavenCentral()
         maven {
-            url 'https://central.sonatype.com/repository/maven-snapshots/'
+            url = 'https://central.sonatype.com/repository/maven-snapshots/'
             content {
                 includeGroupByRegex 'com\\.tsurugidb.*'
             }
@@ -64,7 +64,7 @@ spotbugsMain {
 spotbugsTest.enabled = false
 
 license {
-    header rootProject.file("source-header.txt")
+    header = rootProject.file("source-header.txt")
     mapping {
         java = 'SLASHSTAR_STYLE'
         sh = 'SCRIPT_STYLE'
@@ -93,9 +93,9 @@ tasks.named('test') {
     useJUnitPlatform()
 
     testLogging {
-        showStandardStreams true
+        showStandardStreams = true
         events 'started', 'skipped', 'passed', 'failed'
-        exceptionFormat 'full'
+        exceptionFormat = 'full'
     }
 
     systemProperty 'tsurugi.dbtest.odbc.lib.name', findProperty('dbtest.odbc.lib.name') ?: 'odbc32'
