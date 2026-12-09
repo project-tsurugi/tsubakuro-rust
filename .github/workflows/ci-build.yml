@@ -78,6 +78,12 @@ jobs:
           cd tsubakuro-rust-ffi
           cargo build --release
 
+      - name: Setup_Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
       - name: Test_Java
         run: |
           cd tsubakuro-rust-java
