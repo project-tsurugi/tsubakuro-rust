@@ -1,7 +1,7 @@
 plugins {
     id 'java-library'
     id 'application'
-    id 'com.github.spotbugs' version '5.2.5'
+    id 'com.github.spotbugs' version '6.5.15'
     id "com.github.hierynomus.license" version "0.16.1"
 }
 
