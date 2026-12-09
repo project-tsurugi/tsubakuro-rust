@@ -2,7 +2,7 @@ plugins {
     id 'java-library'
     id 'application'
     id 'com.github.spotbugs' version '6.5.15'
-    id "com.github.hierynomus.license" version "0.16.1"
+    id 'com.diffplug.spotless' version '8.12.0'
 }
 
 group = 'com.tsurugidb.tsubakuro.rust.odbc'
@@ -63,20 +63,21 @@ spotbugsMain {
 
 spotbugsTest.enabled = false
 
-license {
-    header = rootProject.file("source-header.txt")
-    mapping {
-        java = 'SLASHSTAR_STYLE'
-        sh = 'SCRIPT_STYLE'
-        properties = 'SCRIPT_STYLE'
+spotless {
+    def headerLines = rootProject.file('source-header.txt').readLines()
+    def header = '/*\n' + headerLines.collect { it.empty ? ' *' : " * $it" }.join('\n') + '\n */'
+    lineEndings = 'PRESERVE'
+    enforceCheck = false
+    java {
+        target 'src/*/java/**/*.java'
+        targetExclude 'src/generated/**'
+        licenseHeader(header)
     }
-    includes(['**/*.java', '**/*.sh', '**/*.properties'])
+    format 'packageInfo', {
+        target 'src/*/java/**/package-info.java'
+        licenseHeader(header, '/\\*\\*|package ')
+    }
 }
-
-task licenseFormatDist(type: com.hierynomus.gradle.license.tasks.LicenseFormat) {
-    source = fileTree(dir: "src/dist")
-}
-licenseFormat.dependsOn licenseFormatDist
 
 dependencies {
   implementation 'org.slf4j:slf4j-api:1.7.36'
